@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<!-- Dokumen HTML5 -->
+<html lang="id">
+<!-- Akar halaman, bahasa Indonesia -->
+<head>
+  <meta charset="UTF-8">
+  <!-- Pengkodean huruf UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Tampilan menyesuaikan lebar layar -->
+  <title>ExoPick - Jadwal Pengambilan Sampah Rumah Tangga</title>
+  <!-- Judul tab browser -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Menghubungkan ke file CSS -->
+</head>
+<body>
+  <!-- ===== BILAH ATAS (kapsul putih melayang seperti referensi 1) ===== -->
+  <header class="nav-wrap">
+    <div class="topbar">
+      <a class="brand" href="#beranda"><span class="logo">&#9851;</span>ExoPick</a>
+      <!-- Logo: simbol daur ulang + nama -->
+      <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#pilah">Edukasi</a>
+        <a href="#wilayah">Wilayah</a>
+        <a href="#dasbor">Dasbor</a>
+        <!-- Menu menuju tiap bagian halaman -->
+      </nav>
+      <div id="authArea" class="auth-area"></div>
+      <!-- Tombol Masuk/Keluar; diisi script.js -->
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO: judul, formulir cepat, kartu pengambilan berikutnya ===== -->
+    <section id="beranda" class="hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <p class="lokasi">Rumah No. 22 &middot; RT 007 / RW 004</p>
+          <!-- Alamat -->
+          <h1>Jadwal sampah rumah tangga, tertib dan tepat waktu</h1>
+          <!-- Judul utama -->
+          <p class="lead">Lihat jadwal, ajukan pengambilan, dan laporkan masalah dalam satu tempat.</p>
+          <!-- Kalimat pengantar -->
+          <div class="hero-btns">
+            <a class="btn-primary" href="#dasbor">Mulai</a>
+            <a class="btn-sky" href="#jadwal">Lihat jadwal</a>
+            <!-- Dua tombol aksi -->
+          </div>
+          <form id="heroForm" class="book">
+            <!-- Formulir cepat ajukan pengambilan (seperti kartu booking referensi 1) -->
+            <label>Nama lengkap *<input id="hName" type="text" placeholder="Masukkan nama" required></label>
+            <!-- Kolom nama -->
+            <label>Jenis sampah *
+              <select id="hType">
+                <option>Sampah organik</option>
+                <option>Sampah anorganik</option>
+                <option>Sampah besar / bongkaran</option>
+              </select>
+            </label>
+            <!-- Pilihan jenis sampah -->
+            <label>Tanggal *<input id="hDate" type="date" required></label>
+            <!-- Kolom tanggal -->
+            <button type="submit" class="btn-primary">Ajukan</button>
+            <!-- Tombol kirim -->
+          </form>
+        </div>
+        <div class="next-card" aria-live="polite">
+          <!-- Kartu pengambilan berikutnya -->
+          <p class="next-label">Pengambilan berikutnya</p>
+          <p id="nextDay" class="next-day">-</p>
+          <p id="nextType" class="next-type">-</p>
+          <p id="countdown" class="countdown">-</p>
+          <p id="todayNote" class="today-note"></p>
+          <!-- Hari, jenis, hitung mundur, catatan hari ini: diisi script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STRIP KUNING LAYANAN (seperti referensi 1) ===== -->
+    <div class="strip">
+      <span>Sampah organik</span><span>Sampah anorganik</span><span>Sampah B3</span>
+      <span>Sampah besar</span><span>Laporan dan pengaduan</span><span>Edukasi pemilahan</span>
+      <!-- Daftar layanan dengan titik penanda (dibuat lewat CSS) -->
+    </div>
+
+    <!-- ===== BAR HIJAU KEUNGGULAN (seperti referensi 1) ===== -->
+    <div class="features">
+      <div><b class="f-ico">&#128465;</b><div><h3>Pengambilan Terjadwal</h3><p>Senin organik, Kamis anorganik, pukul 07.00-09.00.</p></div></div>
+      <div><b class="f-ico">&#9200;</b><div><h3>Pengingat Jadwal</h3><p>Atur pengingat dan unduh kalender.</p></div></div>
+      <div><b class="f-ico">&#9851;</b><div><h3>Edukasi Pemilahan</h3><p>Cek jenis sampah sebelum dibuang.</p></div></div>
+      <!-- Tiga keunggulan: ikon, judul, keterangan -->
+    </div>
+
+    <!-- ===== JADWAL PENGAMBILAN ===== -->
+    <section id="jadwal" class="section">
+      <h2>Jadwal pengambilan</h2>
+      <div class="grid" id="scheduleGrid"></div>
+      <!-- Kartu jadwal Senin dan Kamis; diisi script.js -->
+      <div class="sched-grid">
+        <div class="panel">
+          <p class="panel-label">Pengambilan berikutnya</p>
+          <h3 id="nextDate" class="big-date">-</h3>
+          <!-- Tanggal lengkap pengambilan berikutnya -->
+          <ul id="nextTypes" class="type-list"></ul>
+          <!-- Jenis sampah dengan ikon berwarna -->
+          <div class="btn-row">
+            <button type="button" id="btnRemind" class="btn-primary">Atur pengingat</button>
+            <button type="button" id="btnIcs" class="btn-line">Unduh kalender</button>
+            <!-- Atur pengingat (butuh login) dan unduh file kalender .ics -->
+          </div>
+          <p class="panel-label">Pengambilan selanjutnya</p>
+          <ul id="upcomingList" class="upcoming"></ul>
+          <!-- Daftar tanggal berikutnya -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUKASI PEMILAHAN ===== -->
+    <section id="pilah" class="section alt">
+      <h2>Edukasi pemilahan sampah</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-type="organik" role="tab">Organik</button>
+        <button class="tab" data-type="anorganik" role="tab">Anorganik</button>
+        <button class="tab" data-type="b3" role="tab">B3 (berbahaya)</button>
+        <!-- Tab jenis sampah; data-type dibaca script.js -->
+      </div>
+      <ul id="tipList" class="tips"></ul>
+      <!-- Daftar tips sesuai tab -->
+      <h3>Cek jenis sampah</h3>
+      <form id="findForm" class="finder">
+        <input id="findInput" type="text" placeholder="Mis. kulit pisang, baterai, kardus" aria-label="Nama sampah" required>
+        <button type="submit">Cek</button>
+        <!-- Ketik nama sampah lalu klik Cek -->
+      </form>
+      <p id="findResult" class="find-result" aria-live="polite"></p>
+      <!-- Hasil pengecekan -->
+    </section>
+
+    <!-- ===== INFORMASI WILAYAH ===== -->
+    <section id="wilayah" class="section">
+      <h2>Informasi wilayah</h2>
+      <div class="grid" id="areaGrid"></div>
+      <!-- Kartu informasi wilayah; diisi script.js -->
+    </section>
+
+    <!-- ===== DASBOR WARGA (seperti referensi 2; butuh login) ===== -->
+    <section id="dasbor" class="section alt">
+      <h2>Dasbor warga</h2>
+      <div class="login-needed">
+        <p>Masuk dulu untuk membuka dasbor: permintaan, laporan, dan pengingat.</p>
+        <button type="button" class="btn open-login">Masuk</button>
+        <!-- Ajakan login; disembunyikan setelah login -->
+      </div>
+      <div class="gate-body dash" hidden>
+        <aside class="side">
+          <!-- Menu samping dasbor -->
+          <button type="button" class="side-btn active" data-panel="ringkasan">&#128202; Ringkasan</button>
+          <button type="button" class="side-btn" data-panel="permintaan">&#128465; Permintaan</button>
+          <button type="button" class="side-btn" data-panel="laporan">&#128227; Laporan</button>
+          <button type="button" class="side-btn" data-panel="pengingat">&#9200; Pengingat</button>
+          <!-- Tiap tombol membuka panel sesuai data-panel -->
+        </aside>
+        <div class="dash-main">
+          <div class="dpanel" id="panel-ringkasan">
+            <h3 id="greet" class="greet">Halo</h3>
+            <p class="muted">Pantau aktivitas pengambilan sampah Anda di sini.</p>
+            <div class="stats" id="stats"></div>
+            <!-- Empat kartu ringkasan; diisi script.js -->
+            <div class="dash-cols">
+              <div class="panel">
+                <div class="panel-top">
+                  <strong>Permintaan pengambilan</strong>
+                  <button type="button" class="btn-primary sm" data-panel="permintaan">Ajukan pengambilan</button>
+                  <!-- Pintasan ke formulir permintaan -->
+                </div>
+                <div class="tabs">
+                  <button type="button" class="tab active" data-v="up">Mendatang</button>
+                  <button type="button" class="tab" data-v="hist">Riwayat</button>
+                  <!-- Tab penyaring tabel -->
+                </div>
+                <div class="table-wrap">
+                  <table class="tbl">
+                    <thead><tr><th>Jenis</th><th>Status</th><th>Tanggal</th><th>Catatan</th><th></th></tr></thead>
+                    <!-- Judul kolom tabel -->
+                    <tbody id="reqBody"></tbody>
+                    <!-- Isi tabel; diisi script.js -->
+                  </table>
+                </div>
+              </div>
+              <div class="panel">
+                <strong>Aktivitas terbaru</strong>
+                <ul id="activity" class="activity"></ul>
+                <!-- Daftar aktivitas terbaru -->
+              </div>
+            </div>
+            <p class="note">Data tersimpan di browser ini dan belum terkirim ke petugas (perlu server).</p>
+            <!-- Catatan batas versi demo -->
+          </div>
+
+          <div class="dpanel" id="panel-permintaan" hidden>
+            <h3>Ajukan pengambilan sampah</h3>
+            <form id="reqForm" class="reminder">
+              <label for="reqType">Jenis sampah</label>
+              <select id="reqType">
+                <option value="Sampah organik">Sampah organik</option>
+                <option value="Sampah anorganik">Sampah anorganik</option>
+                <option value="Sampah besar / bongkaran">Sampah besar / bongkaran</option>
+              </select>
+              <label for="reqDate">Tanggal yang diinginkan</label>
+              <input id="reqDate" type="date" required>
+              <label for="reqNote">Catatan (opsional)</label>
+              <textarea id="reqNote" rows="3" maxlength="200" placeholder="Mis. jumlah sampah atau patokan lokasi"></textarea>
+              <button type="submit">Kirim permintaan</button>
+              <!-- Formulir permintaan: jenis, tanggal, catatan -->
+            </form>
+            <p id="reqMsg" class="status"></p>
+            <!-- Pesan hasil -->
+          </div>
+
+          <div class="dpanel" id="panel-laporan" hidden>
+            <h3>Laporan dan pengaduan</h3>
+            <form id="repForm" class="reminder">
+              <label for="repCat">Jenis laporan</label>
+              <select id="repCat">
+                <option>Sampah tidak diambil</option>
+                <option>Sampah menumpuk</option>
+                <option>Petugas terlambat</option>
+                <option>Lainnya</option>
+              </select>
+              <label for="repDesc">Uraian laporan</label>
+              <textarea id="repDesc" rows="4" maxlength="400" required placeholder="Ceritakan kejadiannya dan lokasinya"></textarea>
+              <button type="submit">Kirim laporan</button>
+              <!-- Formulir laporan: jenis dan uraian -->
+            </form>
+            <p id="repMsg" class="status"></p>
+            <h3>Riwayat laporan</h3>
+            <ul id="repList" class="records"></ul>
+            <!-- Riwayat laporan; diisi script.js -->
+          </div>
+
+          <div class="dpanel" id="panel-pengingat" hidden>
+            <h3>Pengingat sebelum petugas datang</h3>
+            <form id="reminderForm" class="reminder">
+              <label for="hari">Ingatkan saya untuk</label>
+              <select id="hari">
+                <option value="1">Senin (organik)</option>
+                <option value="4">Kamis (anorganik)</option>
+              </select>
+              <label for="jam">Kapan diingatkan?</label>
+              <select id="jam">
+                <option value="60">1 jam sebelum petugas datang</option>
+                <option value="720">Malam sebelumnya (19.00)</option>
+              </select>
+              <button type="submit">Simpan pengingat</button>
+              <!-- Formulir pengingat -->
+            </form>
+            <p id="reminderStatus" class="status"></p>
+            <h3>Daftar periksa</h3>
+            <ul id="checklist" class="checklist"></ul>
+            <!-- Daftar periksa; diisi script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>ExoPick &copy; <span id="year"></span> &middot; Jadwal pengambilan sampah RT 007 / RW 004</p>
+    <!-- Hak cipta; tahun diisi script.js -->
+  </footer>
+
+  <dialog id="authDialog" class="auth-dialog">
+    <!-- Jendela login/daftar -->
+    <div class="auth-head">
+      <div class="tabs">
+        <button type="button" class="tab active" id="tabLogin">Masuk</button>
+        <button type="button" class="tab" id="tabRegister">Daftar</button>
+      </div>
+      <button type="button" class="close" id="closeAuth" aria-label="Tutup">&times;</button>
+    </div>
+    <form id="authForm" class="auth-form">
+      <label for="fName" id="nameLabel" hidden>Nama lengkap</label>
+      <input id="fName" type="text" hidden>
+      <label for="fUser">Email</label>
+      <input id="fUser" type="email" required autocomplete="email" placeholder="nama@email.com">
+      <label for="fPass">Kata sandi</label>
+      <input id="fPass" type="password" required minlength="6">
+      <p id="authMsg" class="auth-msg" role="alert"></p>
+      <button type="submit" id="authSubmit">Masuk</button>
+    </form>
+  </dialog>
+
+  <!-- Pustaka Supabase (autentikasi akun) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+  <!-- Menghubungkan ke file JavaScript -->
+</body>
+</html>
