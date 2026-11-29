@@ -17,7 +17,6 @@ const WILAYAH = [
   ["Alamat", "Rumah No. 22, RT 007 / RW 004"],
   ["Kelurahan / Kecamatan", "Isi nama kelurahan dan kecamatan"],
   ["Jam pengambilan", "07.00-09.00 (Senin dan Kamis)"],
-  ["Titik pengumpulan (TPS)", "Isi lokasi TPS terdekat"]
 ];
 // Kata kunci untuk fitur "Cek jenis sampah"
 const ITEMS = {
